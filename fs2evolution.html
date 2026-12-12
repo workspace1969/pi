@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funseekers website wireframes</title>
+<meta name="claude:search" content="Grayscale wireframes for a new Funseekers website: a master landing page with About, Our Cause, FAQ and Contact pages that branches into a Boat and Social Club, Boat Charters, and a Social Club waitlist page. Switch pages with tabs, try the three-step join form, and toggle numbered review notes. Looks like a low-fidelity gray box wireframe or site mockup.">
+<style>
+:root{color-scheme:light;--bg:#f2f2f2;--pg:#fff;--ink:#1c1c1c;--mid:#6b6b6b;--ln:#c9c9c9;--box:#e4e4e4;--dk:#3a3a3a;--note:#111;--red:#c8102e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0 0 .4em;line-height:1.15}
+p{margin:0 0 .7em}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:30;background:#1c1c1c;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar b{font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tabs a{text-decoration:none;font-size:12px;padding:7px 10px;border:1px solid #555;border-radius:4px;color:#ddd}
+.tabs a.on{background:#fff;color:#111;border-color:#fff}
+.tabs i{width:1px;height:22px;background:#555;margin:0 4px}
+.tog{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.tog input{width:18px;height:18px}
+.legend{font-size:12px;color:#ccc}.legend b{color:#ff6b7f}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;max-width:1500px;margin:20px auto;padding:0 16px}
+body.nonotes .wrap{grid-template-columns:minmax(0,1fr)}
+body.nonotes .notes,body.nonotes .n{display:none}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.url{background:#ddd;border:1px solid var(--ln);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 12px;font:13px/1 Menlo,monospace;color:#444;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.url i{width:10px;height:10px;border-radius:50%;background:#bbb;display:inline-block}
+.url small{margin-left:auto;font-size:11px}
+.frame{background:var(--pg);border:1px solid var(--ln)}
+.page{display:none}.page.on{display:block}
+</style>
+
+<div class="bar">
+  <b>Funseekers wireframes v2</b>
+  <nav class="tabs" id="tabs">
+    <a href="#lander">Home</a><a href="#about">About</a><a href="#cause">Our Cause</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <i></i>
+    <a href="#boat-club">Boat &amp; Social Club</a><a href="#charters">Boat Charters</a><a href="#social-club">Social Club</a>
+  </nav>
+  <span class="legend"><b>Red</b> = Marti to provide or confirm</span>
+  <label class="tog"><input type="checkbox" id="shown" checked> Review notes</label>
+</div>
+
+<style>
+.sec{padding:44px 32px;border-bottom:1px dashed var(--ln)}
+@media(max-width:600px){.sec{padding:28px 16px}}
+.sec h2{font-size:clamp(22px,2.6vw,30px)}
+.lbl{font:11px/1.2 Menlo,monospace;color:var(--mid);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;display:block}
+.img{background:linear-gradient(to top right,transparent calc(50% - 1px),#c4c4c4 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#c4c4c4 50%,transparent calc(50% + 1px)),var(--box);border:1px solid var(--ln);display:flex;align-items:flex-end;color:#666;font-size:12px;padding:8px;min-height:140px}
+.btn{display:inline-block;padding:11px 18px;border:2px solid var(--dk);border-radius:4px;font-weight:700;font-size:13px;text-transform:uppercase;text-decoration:none;background:var(--dk);color:#fff;margin:4px 6px 4px 0;cursor:pointer}
+.btn.o{background:#fff;color:var(--dk)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{border:1px solid var(--ln);padding:18px;background:#fafafa}
+.card h4{font-size:16px}
+.card .img{margin:-18px -18px 14px;border:0;border-bottom:1px solid var(--ln);min-height:120px}
+.muted{color:var(--mid);font-size:13px}
+.line{height:10px;background:var(--box);margin:6px 0;border-radius:2px}
+.center{text-align:center}
+.lead{font-size:17px;max-width:760px}
+.center .lead{margin-inline:auto}
+.n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--note);color:#fff;font:700 11px/1 Arial;vertical-align:middle;margin:0 4px;flex:none}
+.marti{color:var(--red);font-weight:700;font-size:13px}
+.marti::before{content:"MARTI: ";letter-spacing:.03em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--ln);padding:4px 10px;border-radius:20px;font-size:12px;background:#fff}
+ul.tick{padding-left:18px;margin:0}ul.tick li{margin:3px 0}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td{border:1px solid var(--ln);padding:9px}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--ln);background:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:42px;height:42px;border:2px solid var(--dk);border-radius:8px;display:grid;place-items:center;font:800 18px/1 Arial;flex:none}
+.wm{line-height:1}
+.wm b{display:block;font:800 19px/1 Arial;letter-spacing:.04em}
+.wm span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-top:3px}
+.menu{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;font-weight:600;text-transform:uppercase;margin-left:auto;align-items:center}
+.menu a{text-decoration:none}
+.ft{background:#2b2b2b;color:#ddd;padding:32px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));font-size:13px}
+.ft h4{color:#fff;font-size:13px;text-transform:uppercase}
+.ft .mark{border-color:#ddd;color:#ddd}
+.ft p{margin:0 0 4px}.ft a{text-decoration:none}
+/* contact bar */
+.cbar{background:#ececec;text-align:center}
+.cbar .opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));max-width:820px;margin:18px auto 0}
+.cbar .opt{background:#fff;border:1px solid var(--ln);padding:16px;display:grid;gap:6px;justify-items:center;font-weight:700;font-size:14px}
+.cbar .opt svg{width:26px;height:26px}
+.cbar .opt small{font-weight:400;color:var(--mid);font-size:12px}
+/* FAQ */
+details.q{border:1px solid var(--ln);background:#fff;margin-bottom:8px}
+details.q summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details.q summary::after{content:"+";font-size:20px;line-height:1}
+details.q[open] summary::after{content:"–"}
+details.q div{padding:0 16px 14px;color:#333}
+/* forms */
+.fgrid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fgrid .full{grid-column:1/-1}
+@media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.fgrid label{display:grid;gap:5px;font-size:13px;font-weight:600}
+.fgrid input,.fgrid select,.fgrid textarea{border:1px solid #999;border-radius:4px;padding:0 12px;height:46px;font-size:16px;background:#fff;width:100%}
+.fgrid textarea{height:110px;padding:10px 12px}
+.fgrid input:focus,.fgrid select:focus,.fgrid textarea:focus,.btn:focus-visible{outline:3px solid #888;outline-offset:1px}
+.fcard{border:2px solid var(--dk);background:#fff;padding:28px;max-width:960px;margin:0 auto}
+@media(max-width:600px){.fcard{padding:18px}}
+.done{display:none;text-align:center;padding:30px 10px}
+.done b{display:block;font-size:22px;margin-bottom:6px}
+/* quotes */
+.quote{border:1px solid var(--ln);background:#fff;padding:20px;display:flex;flex-direction:column;gap:10px}
+.quote p{font-size:15px;margin:0}
+.quote .who{margin-top:auto;font-size:13px;font-weight:700}
+.quote .who i{display:none}
+.sample{font-size:11px;color:var(--mid);font-style:italic}
+/* notes */
+.notes{background:#fff;border:1px solid var(--ln);padding:16px;align-self:start;position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}
+@media(max-width:1000px){.notes{position:static;max-height:none}}
+.notes h3{font-size:14px;margin-bottom:10px}
+.notes ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.notes li{display:flex;gap:8px}
+.notes li .n{margin:0}
+.notes .q2{margin-top:16px;padding-top:12px;border-top:1px solid var(--ln)}
+.notes .q2 h4{font-size:12px;text-transform:uppercase;color:var(--red)}
+.notes .q2 ul{padding-left:16px;margin:0;color:var(--red)}
+</style>
+
+<div class="wrap">
+<main>
+
+<!-- =================== HOME =================== -->
+<style>
+.hero1{display:grid;gap:28px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+@media(max-width:760px){.hero1{grid-template-columns:minmax(0,1fr)}}
+.hero1 h1{font-size:clamp(32px,4.4vw,50px)}
+.hopt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln)}
+.hopt span{font-size:11px;font-family:Menlo,monospace;color:var(--mid);text-transform:uppercase}
+.hopt button{border:1px solid var(--dk);background:#fff;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}
+.hopt button.on{background:var(--dk);color:#fff}
+.who{background:#ececec}
+.boxes{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.bx{border:2px solid var(--dk);display:flex;flex-direction:column;background:#fff}
+.bx .img{min-height:170px;border:0;border-bottom:1px solid var(--ln)}
+.bx .in{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bx .in p{margin:0;font-size:14px}
+.bx .in .btn{align-self:flex-start;margin-top:auto}
+.tag{font:700 11px/1 Arial;text-transform:uppercase;border:1px solid var(--dk);padding:5px 8px;align-self:flex-start;border-radius:3px;display:inline-block}
+.bx.soon{border-style:dashed}
+.sublogo{display:flex;gap:10px;align-items:center}
+.sublogo .mark{width:36px;height:36px;font-size:15px}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.logos div{border:1px solid var(--ln);background:#fff;height:72px;display:grid;place-items:center;font-size:12px;color:var(--mid);text-align:center;padding:6px}
+</style>
+<section class="page" data-hash="lander">
+  <div class="url"><i></i><i></i><i></i> funseekersusa.com</div>
+  <div class="frame">
+    <header class="hd">
+      <a class="logo" href="#lander"><div class="mark">F</div><div class="wm"><b>FUNSEEKERS</b><span>Lake Lewisville · Dallas</span></div></a>
+      <nav class="menu"><a href="#about">About</a><a href="#cause">Our Cause</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="btn o" href="#">Member Login</a></nav>
+    </header>
+
+    <div class="sec hero1">
+      <div>
+        <span class="lbl">Hero <span class="n">1</span></span>
+        <h1 id="hl">All the Fun of Owning a Boat, With None of the Expense</h1>
+        <p class="lead" id="hs">Party boats, private boat charters and a team of people who love bringing the fun of the lake to you. We handle everything, from the licensed captains who run the boats to the fuel, the music and the planning. All you have to do is show up and enjoy Lake Lewisville.</p>
+        <a class="btn" href="#lander-boxes">Find Your Way on the Water ↓</a>
+      </div>
+      <div class="img" style="min-height:320px">AI image: party boat on Lake Lewisville at golden hour, friends on deck</div>
+    </div>
+
+    <div class="sec who center">
+      <span class="lbl">Who we are <span class="n">2</span></span>
+      <h2>Funseekers Is Lake Life, Made Easy</h2>
+      <p class="lead">Funseekers puts you on Lake Lewisville, thirty minutes from Dallas, with every perk of boat ownership and none of the payments, slip fees or repairs. Charter a boat for your group, join our Boat &amp; Social Club for a whole season on the water, or get on the list to be part of our Social Club (coming soon).</p>
+    </div>
+
+    <div class="sec" id="lander-boxes">
+      <span class="lbl">Three brand boxes, in Marti’s order <span class="n">3</span></span>
+      <div class="boxes">
+        <article class="bx">
+          <div class="img">AI image: members on the party boat at the dock</div>
+          <div class="in">
+            <div class="sublogo"><div class="mark">F</div><div class="wm"><b>FUNSEEKERS</b><span>Boat &amp; Social Club</span></div></div>
+            <span class="tag">Founders Memberships Open</span>
+            <h3>Join Our Boat &amp; Social Club</h3>
+            <p>A membership that keeps you on the water all season. Hop on the party boat at the dock any time we’re open, ride the shuttle boat out to lake parties, and join cruises and holiday parties. The club opens March 1.</p>
+            <a class="btn" href="#boat-club">Join the Club</a>
+          </div>
+        </article>
+        <article class="bx">
+          <div class="img">AI image: private group charter, birthday or bachelorette</div>
+          <div class="in">
+            <div class="sublogo"><div class="mark">F</div><div class="wm"><b>FUNSEEKERS</b><span>Boat Charters</span></div></div>
+            <span class="tag">Booking Next Season Now</span>
+            <h3>Charter or Rent a Boat</h3>
+            <p>Your own boat, your own crew, your own day. Choose from party boats for up to 100 guests, cruisers, a sailing catamaran and ski boats. Every charter comes with a licensed captain, fuel and a floating mat.</p>
+            <a class="btn" href="#charters">Book a Boat</a>
+          </div>
+        </article>
+        <article class="bx soon">
+          <div class="img">AI image: theme party or dinner event on land</div>
+          <div class="in">
+            <div class="sublogo"><div class="mark">F</div><div class="wm"><b>FUNSEEKERS</b><span>Social Club</span></div></div>
+            <span class="tag">Waitlist Open</span>
+            <h3>Funseekers Social Club</h3>
+            <p>Our Dallas social club for singles, couples and friends: theme parties, dinners, tastings and game nights on land, planned for you. We’re building the next season now. Join the waitlist and you’ll get first access.</p>
+            <a class="btn o" href="#social-club">Join the Waitlist</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Our cause <span class="n">4</span></span>
+      <div class="two" style="align-items:center">
+        <div><h2>Every Lake Day Helps Kids</h2><p>Every Funseekers membership and charter supports our children’s charity partners, and we bring those partners out on the water with us.</p><a class="btn o" href="#cause">See Our Cause</a></div>
+        <div class="logos"><div>Charity logo</div><div>Charity logo</div><div>Charity logo</div><div>Charity logo</div><div>Charity logo</div><div>Charity logo</div></div>
+      </div>
+    </div>
+
+    <div class="sec cbar" data-cbar></div>
+    <footer class="ft" data-ft="Lake Lewisville · Dallas"></footer>
+  </div>
+</section>
+
+<!-- =================== ABOUT =================== -->
+<section class="page" data-hash="about">
+  <div class="url"><i></i><i></i><i></i> funseekersusa.com/about</div>
+  <div class="frame">
+    <header class="hd" data-hd></header>
+    <div class="sec hero1">
+      <div>
+        <span class="lbl">Hero <span class="n">1</span></span>
+        <h1>We Make Lake Life Easy</h1>
+        <p class="lead">Funseekers started with a simple question: why should only boat owners get to enjoy the lake? We built a company that hands everyone else the best parts of boating, with the work already done.</p>
+      </div>
+      <div class="img" style="min-height:280px">AI image: crew and guests laughing on deck</div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">What we do <span class="n">2</span></span>
+      <h2>Three Ways to Get on the Water</h2>
+      <div class="grid g3">
+        <div class="card"><h4>Boat &amp; Social Club</h4><p>A season-long membership with party boats, cruises, lake parties and events every week.</p><a href="#boat-club">Learn more →</a></div>
+        <div class="card"><h4>Boat Charters</h4><p>Private boats with a licensed captain for birthdays, bachelorettes, company outings and family days.</p><a href="#charters">Learn more →</a></div>
+        <div class="card"><h4>Social Club</h4><p>Theme parties, dinners and game nights on land around Dallas. Waitlist open now.</p><a href="#social-club">Learn more →</a></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">How we do it</span>
+      <h2>What Makes Funseekers Different</h2>
+      <div class="grid g4">
+        <div class="card"><h4>Licensed Captains</h4><p class="muted">Every boat runs with a licensed captain who knows Lake Lewisville.</p></div>
+        <div class="card"><h4>Event Coordinators</h4><p class="muted">Our team plans, books and runs the parties so you can relax.</p></div>
+        <div class="card"><h4>A Fleet for Every Size</h4><p class="muted">Boats for 6 guests up to 100, all on one lake.</p></div>
+        <div class="card"><h4>Fun With a Purpose</h4><p class="muted">Every membership and charter supports kids’ charities.</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Team <span class="n">3</span></span>
+      <h2>Meet the Team</h2>
+      <div class="grid g4">
+        <div class="card center"><div class="img" style="min-height:150px">Headshot</div><h4>Marti Shelton</h4><p class="muted">CEO &amp; Chairman</p></div>
+        <div class="card center"><div class="img" style="min-height:150px">Headshot</div><h4>Name</h4><p class="muted">Role</p></div>
+        <div class="card center"><div class="img" style="min-height:150px">Headshot</div><h4>Name</h4><p class="muted">Role</p></div>
+        <div class="card center"><div class="img" style="min-height:150px">Headshot</div><h4>Name</h4><p class="muted">Role</p></div>
+      </div>
+      <p class="marti" style="margin-top:12px">Provide final team list, titles, short bios and headshots.</p>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Lake facts</span>
+      <div class="grid g4 center">
+        <div><b style="font:800 34px/1 Arial">30 min</b><p class="muted">From downtown Dallas</p></div>
+        <div><b style="font:800 34px/1 Arial">29,000</b><p class="muted">Acres of water</p></div>
+        <div><b style="font:800 34px/1 Arial">233</b><p class="muted">Miles of shoreline</p></div>
+        <div><b style="font:800 34px/1 Arial">100</b><p class="muted">Guests on our largest boat</p></div>
+      </div>
+    </div>
+
+    <div class="sec cbar" data-cbar></div>
+    <footer class="ft" data-ft="Lake Lewisville · Dallas"></footer>
+  </div>
+</section>
+
+<!-- =================== OUR CAUSE =================== -->
+<section class="page" data-hash="cause">
+  <div class="url"><i></i><i></i><i></i> funseekersusa.com/our-cause</div>
+  <div class="frame">
+    <header class="hd" data-hd></header>
+    <div class="sec hero1">
+      <div>
+        <span class="lbl">Hero <span class="n">1</span></span>
+        <h1>Have Fun, Help Kids</h1>
+        <p class="lead">Funseekers was built on the belief that a great day on the water and doing good belong together. When you join the club or book a charter, part of what you spend goes to children’s charities, so every lake day leaves a little good behind.</p>
+        <p class="marti">Confirm how much of each membership and charter goes to charity (percent or dollar amount).</p>
+      </div>
+      <div class="img" style="min-height:280px">AI image: members and charity partners on a party boat</div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">How it works <span class="n">2</span></span>
+      <h2>How Your Fun Gives Back</h2>
+      <div class="grid g3">
+        <div class="card"><h4>1. You Join or Book</h4><p class="muted">Every membership and charter includes a contribution to our charity partners.</p></div>
+        <div class="card"><h4>2. We Bring Them Aboard</h4><p class="muted">Our partners join us on the water for charity days, fundraisers and awareness events.</p></div>
+        <div class="card"><h4>3. Members Show Up</h4><p class="muted">Members volunteer and attend partner events on land, too. It goes both ways.</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Partners <span class="n">3</span></span>
+      <h2>Our Charity Partners</h2>
+      <div class="logos" style="max-width:720px">
+        <div>St. Jude Children’s Research Hospital</div><div>Make-A-Wish</div><div>Big Brothers Big Sisters</div>
+        <div>Boys &amp; Girls Clubs of America</div><div>Shriners Children’s</div><div>Partner logo</div>
+      </div>
+      <p class="marti" style="margin-top:12px">Confirm each partnership is official and approved to show the logo before launch.</p>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Impact</span>
+      <h2>What We’ve Done Together</h2>
+      <div class="grid g3 center">
+        <div class="card"><b style="font:800 34px/1 Arial">$___</b><p class="muted">Raised for kids</p></div>
+        <div class="card"><b style="font:800 34px/1 Arial">___</b><p class="muted">Charity days on the water</p></div>
+        <div class="card"><b style="font:800 34px/1 Arial">___</b><p class="muted">Member volunteer hours</p></div>
+      </div>
+      <p class="marti" style="margin-top:12px">Provide impact numbers, or hide this section until the first season.</p>
+    </div>
+
+    <div class="sec center">
+      <span class="lbl">Get involved</span>
+      <h2>Join the Fun, Join the Cause</h2>
+      <a class="btn" href="#boat-club">Join the Club</a><a class="btn o" href="#charters">Book a Charter</a><a class="btn o" href="#contact">Partner With Us</a>
+    </div>
+
+    <div class="sec cbar" data-cbar></div>
+    <footer class="ft" data-ft="Lake Lewisville · Dallas"></footer>
+  </div>
+</section>
+
+<!-- =================== FAQ (MASTER) =================== -->
+<style>
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.ftabs button{border:1px solid var(--dk);background:#fff;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
+.ftabs button.on{background:var(--dk);color:#fff}
+</style>
+<section class="page" data-hash="faq">
+  <div class="url"><i></i><i></i><i></i> funseekersusa.com/faq</div>
+  <div class="frame">
+    <header class="hd" data-hd></header>
+    <div class="sec center"><span class="lbl">Hero</span><h1 style="font-size:clamp(30px,4vw,44px)">Frequently Asked Questions</h1><p class="lead">Everything you want to know about Funseekers, the club, charters and getting to the lake.</p></div>
+    <div class="sec" style="max-width:900px;margin:0 auto">
+      <span class="lbl">Filter by topic <span class="n">1</span></span>
+      <div class="ftabs" id="ftabs"></div>
+      <div id="fqlist"></div>
+    </div>
+    <div class="sec cbar" data-cbar></div>
+    <footer class="ft" data-ft="Lake Lewisville · Dallas"></footer>
+  </div>
+</section>
+
+<!-- =================== CONTACT =================== -->
+<style>
+.ct{display:grid;gap:24px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+.side .card{margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{display:flex;align-items:center;gap:6px;border:1px solid #999;border-radius:22px;padding:8px 14px;font-weight:600;cursor:pointer}
+.pills input{width:16px;height:16px}
+</style>
+<section class="page" data-hash="contact">
+  <div class="url"><i></i><i></i><i></i> funseekersusa.com/contact</div>
+  <div class="frame">
+    <header class="hd" data-hd></header>
+    <div class="sec">
+      <span class="lbl">Contact <span class="n">1</span></span>
+      <h1 style="font-size:clamp(30px,4vw,44px)">Let’s Get You on the Water</h1>
+      <p class="lead">Tell us what you have in mind and how you like to be reached. We usually reply the same day.</p>
+      <div class="ct" style="margin-top:20px">
+        <form class="fcard" id="cform" style="max-width:none;margin:0">
+          <div class="fgrid">
+            <label>First Name<input required autocomplete="given-name"></label>
+            <label>Last Name<input required autocomplete="family-name"></label>
+            <label>Mobile Phone<input type="tel" autocomplete="tel"></label>
+            <label>Email<input type="email" required autocomplete="email"></label>
+            <label class="full">I’m Interested In
+              <select><option>Boat &amp; Social Club membership</option><option>Private boat charter</option><option>Social Club waitlist</option><option>Corporate or group event</option><option>Charity partnership</option><option>Something else</option></select></label>
+            <label>Date (if you have one)<input type="date"></label>
+            <label>Group Size<input type="number" min="1" placeholder="e.g. 25"></label>
+            <div class="full"><span style="font-size:13px;font-weight:600">Best Way to Reach You</span>
+              <div class="pills" style="margin-top:6px"><label><input type="radio" name="pref" checked> Text</label><label><input type="radio" name="pref"> Call</label><label><input type="radio" name="pref"> Email</label></div></div>
+            <label class="full">Message<textarea placeholder="Tell us about your plans"></textarea></label>
+            <div class="full"><button class="btn" type="submit">Send Message</button></div>
+          </div>
+          <div class="done"><b>Thanks! We’ve Got It.</b><p>Someone from our team will reach out the way you asked, usually the same day.</p></div>
+        </form>
+        <aside class="side">
+          <div class="card"><h4>Boat &amp; Social Club</h4><p>(888) 386-3759<br>info@teamfunseekers.com</p></div>
+          <div class="card"><h4>Boat Charters</h4><p>(945) 325-8098<br>reservations@teamfunseekers.com</p></div>
+          <div class="card"><h4>Find Us</h4><p>Sam’s Dock at Eagle Point Marina<br>1 Eagle Point Road, Lewisville, TX 75077</p><div class="img" style="min-height:120px;margin-top:8px">Map embed</div></div>
+          <p class="marti">Confirm one main number or separate numbers per brand (RingCentral).</p>
+        </aside>
+      </div>
+    </div>
+    <div class="sec cbar" data-cbar></div>
+    <footer class="ft" data-ft="Lake Lewisville · Dallas"></footer>
+  </div>
+</section>
+
+<!-- =================== BOAT & SOCIAL CLUB =================== -->
+<style>
+.hero2{position:relative;min-height:420px;display:grid;align-items:end}
+.hero2 .img{position:absolute;inset:0;min-height:0;border:0}
+.hero2 .ov{position:relative;background:rgba(255,255,255,.94);margin:24px;padding:26px;max-width:640px;border:1px solid var(--ln)}
+.hero2 h1,.big-h{font-size:clamp(32px,4.4vw,48px)}
+.sfe{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sfe .card h4{display:flex;align-items:center;gap:8px}
+.exp{border:2px solid var(--dk);padding:22px;background:#fff}
+.exp .img{min-height:190px;margin-bottom:14px}
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.steps .card{position:relative;padding-top:46px}
+.fsteps h4{min-height:2.3em}
+.fsteps p{min-height:6.2em}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:14px;left:18px;width:24px;height:24px;border-radius:50%;border:2px solid var(--dk);display:grid;place-items:center;font-weight:800;font-size:12px}
+.evw{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+@media(max-width:820px){.evw{grid-template-columns:minmax(0,1fr)}}
+.tags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 16px}
+.tags3 span{border:1px solid var(--ln);background:#fff;border-radius:20px;padding:6px 8px;font-size:12px;text-align:center}
+.evl{border:2px solid var(--dk);background:#fff}
+.evh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--ln)}
+.ev{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid #e6e6e6}
+.ev .d{text-align:center;border:1px solid var(--ln);border-radius:6px;padding:4px 0;line-height:1.1}
+.ev .d small{display:block;font-size:10px;text-transform:uppercase;color:var(--mid)}
+.ev .d b{font-size:20px}
+.ev h5{margin:0;font-size:14px}
+.ev .m{font-size:12px;color:var(--mid)}
+.ev .sp{font-size:11px;color:var(--mid);display:flex;align-items:center;gap:6px;margin-top:4px}
+.ev .sp i{display:block;width:70px;height:5px;background:var(--box);border-radius:3px;overflow:hidden}
+.ev .sp i::after{content:"";display:block;height:100%;width:var(--f);background:var(--dk)}
+.ev .btn{margin:0;padding:8px 12px;font-size:11px}
+.ev .walk{font-size:11px;font-weight:700;border:1px dashed var(--dk);padding:6px 8px;border-radius:4px;text-transform:uppercase}
+.fnd{display:grid;gap:24px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+@media(max-width:820px){.fnd{grid-template-columns:minmax(0,1fr)}}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pr{border:2px solid var(--dk);background:#fff;padding:18px;text-align:center}
+.pr b{display:block;font:800 36px/1 Arial;margin:6px 0}
+.meter{height:12px;background:var(--box);border:1px solid var(--ln);border-radius:6px;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;width:30%;background:var(--dk)}
+.tip{position:relative;display:inline-flex;vertical-align:middle}
+.tip button{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--dk);background:#fff;font:700 12px/1 Arial;cursor:pointer;padding:0}
+.tip .bub{display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:min(320px,80vw);background:#1c1c1c;color:#fff;font-size:12.5px;line-height:1.5;padding:12px 14px;border-radius:6px;z-index:5;text-align:left;font-weight:400}
+.tip:hover .bub,.tip:focus-within .bub{display:block}
+/* join wizard */
+.wiz{border:2px solid var(--dk);background:#fff;max-width:980px;margin:0 auto}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ln)}
+.track div{padding:14px 12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#999;position:relative}
+.track div i{width:28px;height:28px;border-radius:50%;border:2px solid #bbb;display:grid;place-items:center;font-style:normal;flex:none}
+.track div.on{color:var(--ink)}.track div.on i{border-color:var(--dk);background:var(--dk);color:#fff}
+.track div.ok{color:var(--ink)}.track div.ok i{border-color:var(--dk)}
+.track div::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--dk)}
+.track div.on::after,.track div.ok::after{width:100%}
+.wbody{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:760px){.wbody{grid-template-columns:minmax(0,1fr)}}
+.wmain{padding:26px}
+.wsum{background:#f4f4f4;border-left:1px solid var(--ln);padding:26px;font-size:14px}
+@media(max-width:760px){.wsum{border-left:0;border-top:1px solid var(--ln)}}
+.wsum h4{font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.wsum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}
+.wsum dt{color:var(--mid)}.wsum dd{margin:0;text-align:right;font-weight:700}
+.wstep{display:none}.wstep.on{display:block}
+.opts{display:grid;gap:10px}
+.opt2{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--ln);border-radius:6px;padding:14px;cursor:pointer;background:#fff}
+.opt2:has(input:checked){border-color:var(--dk);background:#f7f7f7}
+.opt2 input{width:18px;height:18px;margin-top:3px;flex:none}
+.opt2 b{display:inline}
+.opt2 small{color:var(--mid);display:block}
+.opt2 .pr2{margin-left:auto;font-weight:800;white-space:nowrap}
+.wnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.howbn{margin-top:14px;border:1px dashed var(--ln);padding:12px 14px;font-size:13px}
+.howbn ol{margin:6px 0 0;padding-left:18px}
+.tl{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:0;text-align:left;max-width:480px;margin-inline:auto}
+.tl li{position:relative;padding:0 0 16px 30px;border-left:2px solid var(--dk);margin-left:8px}
+.tl li:last-child{border-left-color:transparent}
+.tl li::before{content:"";position:absolute;left:-8px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--dk)}
+</style>
+<section class="page" data-hash="boat-club">
+  <div class="url"><i></i><i></i><i></i> funseekersusa.com/boat-and-social-club</div>
+  <div class="frame">
+    <header class="hd">
+      <a class="logo" href="#lander"><div class="mark">F</div><div class="wm"><b>FUNSEEKERS</b><span>Boat &amp; Social Club</span></div></a>
+      <nav class="menu"><a href="#bc-sfe">What’s Included</a><a href="#bc-two">On the Water</a><a href="#bc-events">Events</a><a href="#bc-founders">Membership</a><a href="#bc-faq">FAQ</a><a class="btn o" href="#">Login</a><a class="btn" href="#bc-join">Join Now</a></nav>
+    </header>
+
+    <div class="hero2">
+      <div class="img"></div>
+      <div class="ov">
+        <span class="lbl">Hero <span class="n">1</span></span>
+        <h1>Boat &amp; Social Club</h1>
+        <p class="lead">The Funseekers Boat &amp; Social Club is a monthly membership that puts you on Lake Lewisville all season. One flat fee gets you the party boat at the dock, party boats out on the lake, sunset and brunch cruises, and parties every week, with captains and crew included.</p>
+        <a class="btn" href="#bc-join">Join Now</a><a class="btn o" href="#bc-join">Send Me More Info</a>
+        <p class="muted" style="margin-top:8px">Founders memberships open now · Club opens March 1</p>
+      </div>
+    </div>
+
+    <div class="sec" id="bc-sfe">
+      <span class="lbl">Something for everyone <span class="n">2</span></span>
+      <div class="two" style="align-items:center;margin-bottom:22px">
+        <div>
+          <h2>Something for Everyone</h2>
+          <p class="lead">Meet new people, bring your best friends, and spend your best days on the water. Every week of the season our Event Coordinators line up something new, from easy afternoons on the party boat to holiday blowouts in the cove.</p>
+        </div>
+        <div class="img" style="min-height:220px">AI image: new members meeting on deck</div>
+      </div>
+      <div class="sfe">
+        <div class="card"><div class="img">AI image</div><h4>Party Boat Days</h4><p class="muted">Music, a slide, floating mats and trampolines out in Party Cove, with a shuttle boat running out and back.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Cruises &amp; Lake Sessions</h4><p class="muted">Sunset cruises, Sunday brunch cruises and morning, afternoon or night sessions on the lake.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Holiday Parties on the Lake</h4><p class="muted">The biggest days of the season, planned for you: Memorial Day, the Fourth of July, Labor Day, Halloween, Christmas on the Lake and New Year’s Eve.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Monthly Theme Parties</h4><p class="muted">A new theme every month, from white parties to Oktoberfest on the water.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Singles &amp; Couples Days</h4><p class="muted">Singles days out, couples days out, and easy ways to meet people who love the lake.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Celebrations</h4><p class="muted">Birthdays, bachelor and bachelorette parties, anniversaries, or a Tuesday that deserves a toast.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Live Music &amp; DJ Nights</h4><p class="muted">DJs and live sets on the boat when the sun goes down.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Charity Days</h4><p class="muted">Party with a purpose alongside our children’s charity partners.</p></div>
+      </div>
+    </div>
+
+    <div class="sec" id="bc-two">
+      <span class="lbl">Two ways to enjoy <span class="n">3</span></span>
+      <h2 class="big-h center">Two Ways to Enjoy the Club</h2>
+      <p class="center lead" style="margin:0 auto 22px;max-width:900px">Stay close at the dock or head out to the party on the lake. Same membership, your choice every visit.</p>
+      <div class="two">
+        <div class="exp">
+          <div class="img">AI image: party boat tied up at the dock, people boarding</div>
+          <h3>The Party Boat at the Dock</h3>
+          <p>Always waiting at Sam’s Dock and open whenever the club is open. Walk on any time, no sign-up needed, and an Event Coordinator is on board every day.</p>
+          <p class="muted">Windy, chilly, or just want to stay close? This is your spot.</p>
+        </div>
+        <div class="exp">
+          <div class="img">AI image: party boat anchored in a cove, slide and floating mats</div>
+          <h3>The Party Boat on the Lake</h3>
+          <p>Anchored out in the cove with music, a slide and water toys. Pick a morning, afternoon or night session in the member portal so we bring the right size boat for the crowd.</p>
+          <p class="muted">The shuttle boat runs from the dock every two hours, out and back.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec" id="bc-events">
+      <span class="lbl">Events preview</span>
+      <div class="evw">
+        <div>
+          <h2>See What’s On Before You Join</h2>
+          <p>Every day the club is open has three lake sessions, plus cruises, theme parties and special events. Here’s a look at the week ahead.</p>
+          <div class="tags3"><span>Morning Session</span><span>Afternoon Session</span><span>Night Session</span><span>Sunset Cruise</span><span>Brunch Cruise</span><span>Theme Party</span><span>Singles Day Out</span><span>Couples Day Out</span><span>DJ Night</span></div>
+          <a class="btn o" href="#">See the Full Calendar</a>
+        </div>
+        <div class="evl">
+          <div class="evh"><b>This Week on the Lake</b><span class="muted">Mar 2 to Mar 7</span></div>
+          <div id="evlist"></div>
+          <p class="sample" style="padding:10px 16px;margin:0">Sample events. Live feed pulls the next 7 days from the member portal (Saini).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Getting here <span class="n">4</span></span>
+      <h2>How to Find Us</h2>
+      <p class="lead" style="max-width:none">The club meets at <b>Sam’s Dock</b> inside Eagle Point Marina on Lake Lewisville. Eagle Point is a big marina with several boat clubs and rental businesses side by side, so the name to look for is Sam’s Dock. Every visit starts there: the party boat at the dock is tied up out front, and the shuttle boat to the party on the lake leaves from the same spot. Follow the five steps below and you’ll be on the water in minutes.</p>
+      <div class="steps fsteps" style="margin-top:16px">
+        <div class="card"><h4>Drive Out to Eagle Point Marina</h4><p class="muted">Set your GPS to 1 Eagle Point Road, Lewisville, TX 75077. The marina is right on Lake Lewisville, about 30 minutes north of downtown Dallas.</p></div>
+        <div class="card"><h4>Park for Free in the Marina Lot</h4><p class="muted">Parking is free with no fees or permits. Coming by Uber or Lyft? Ask to be dropped off at Sam’s Dock inside the marina.</p></div>
+        <div class="card"><h4>Follow the Sam’s Dock Signs</h4><p class="muted">Walk toward the water and follow the Sam’s Dock signs along the docks. Walk past the other boat rental desks until you reach Sam’s Dock.</p></div>
+        <div class="card"><h4>Check In at the Sam’s Dock Desk</h4><p class="muted">Show your member pass at the Sam’s Dock desk. The team will point you to the party boat or tell you when the next shuttle boat leaves.</p></div>
+        <div class="card"><h4>Step Aboard the Party Boat</h4><p class="muted">Hang out on the party boat at the dock, or hop on the shuttle boat out to the lake. Your Event Coordinator takes it from there.</p></div>
+      </div>
+      <div class="two" style="margin-top:20px">
+        <div class="img" style="min-height:200px">Marina map with Sam’s Dock and parking marked</div>
+        <div><h3>Club Hours</h3><p class="muted">Open March through December</p><table class="t"><tr><td>Tuesday to Thursday</td><td>12 PM to 9 PM</td></tr><tr><td>Friday and Saturday</td><td>12 PM to 12 AM</td></tr><tr><td>Sunday</td><td>12 PM to 9 PM</td></tr><tr><td>Monday</td><td>Closed</td></tr></table><a class="btn o" href="#" style="margin-top:12px">Get Directions</a></div>
+      </div>
+      <p class="marti" style="margin-top:12px">Confirm check-in process at the Sam’s Dock desk (member pass, app or name list).</p>
+    </div>
+
+    <div class="sec" id="bc-founders">
+      <span class="lbl">Founders membership <span class="n">5</span></span>
+      <div class="fnd">
+        <div>
+          <span class="tag">Only 250 Founders Spots</span>
+          <h2 style="margin-top:10px">Become a Founders Member</h2>
+          <p class="lead">The first 250 Members to join become our Founders. Founders get our launch pricing and a set of Founders-only perks, and they’re the people who shape what the club becomes. Once those spots are gone, new Members join at Silver pricing.</p>
+          <div class="meter"><i></i></div><p class="muted">___ of 250 Founders spots claimed (live count)</p>
+          <h4 style="margin-top:16px">Founders Benefits</h4>
+          <div class="line" style="width:80%"></div><div class="line" style="width:65%"></div><div class="line" style="width:72%"></div>
+          <p class="marti">Need the Founders benefit list.</p>
+          <p class="marti">Explain Silver: price, what it includes, and how it differs from Founders.</p>
+        </div>
+        <div>
+          <div class="prices">
+            <div class="pr"><span class="muted">Single</span><b>$100</b><span class="muted">per month</span></div>
+            <div class="pr"><span class="muted">Couple</span><b>$150</b><span class="muted">per month</span></div>
+          </div>
+          <p class="muted center" style="margin-top:8px">Founders pricing · Membership runs March 1 to the end of February</p>
+          <div class="card" style="margin-top:12px">
+            <p style="margin:0"><b>Ways to pay:</b> monthly by card, or pay for your year over time with Affirm or Klarna
+              <span class="tip"><button type="button" aria-label="What are Affirm and Klarna?">?</button><span class="bub" role="tooltip"><b>Affirm and Klarna</b> let you split the cost of your membership year into smaller payments. Pick one at checkout, answer a few quick questions for an instant decision (a soft credit check that won’t affect your credit score), then choose a plan: 4 interest-free payments every two weeks, or monthly payments. Monthly plans may carry interest based on your credit. You see every payment before you confirm.</span></span></p>
+          </div>
+          <a class="btn" href="#bc-join" style="margin-top:12px;width:100%;text-align:center">Claim a Founders Spot</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Perks</span>
+      <div class="two">
+        <div class="card"><h3>3-To-Be-Free Referrals</h3><p>Bring 3 friends who join and earn a free membership. Share the club from your member portal in a few clicks.</p><p class="marti">Provide how referrals work (rules, timing, what “free” covers).</p></div>
+        <div class="card"><h3>Event Savings Club</h3><p>Save on special events throughout the season.</p><p class="marti">Provide how Members save on special events.</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Our cause, connected <span class="n">6</span></span>
+      <div class="two" style="align-items:center">
+        <div>
+          <h2>Every Lake Day Helps Kids</h2>
+          <p>Funseekers believes the best kind of fun leaves something good behind, and every Member becomes part of something special. Part of every membership goes to our children’s charity partners, so every dollar you spend having fun also does good for kids.</p>
+          <a class="btn o" href="#cause">See Our Cause</a>
+          <p class="marti">Confirm the portion of each membership that goes to charity.</p>
+        </div>
+        <div class="logos"><div>Charity logo</div><div>Charity logo</div><div>Charity logo</div><div>Charity logo</div><div>Charity logo</div><div>Charity logo</div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Member stories <span class="n">7</span></span>
+      <h2>What Members Are Saying</h2>
+      <div class="grid g3">
+        <div class="quote"><p>“I moved to Dallas knowing nobody. Three weekends on the party boat and I had a whole group to text on Friday nights.”</p><div class="who"><i></i>Jenna R. · Founders Member</div></div>
+        <div class="quote"><p>“We used to talk about buying a boat every summer. This is better. We show up, the boat’s ready, and someone else cleans up.”</p><div class="who"><i></i>Marcus &amp; Tia W. · Couple Members</div></div>
+        <div class="quote"><p>“The Fourth of July party in the cove was the best night of my summer. The shuttle boat made it so easy.”</p><div class="who"><i></i>Derek L. · Founders Member</div></div>
+      </div>
+      <p class="sample" style="margin-top:10px">Sample quotes for layout only. Replace with real Member quotes after launch.</p>
+    </div>
+
+    <div class="sec" id="bc-join" style="background:#f6f6f6">
+      <span class="lbl">Join flow: every Join Now lands here <span class="n">8</span></span>
+      <h2 class="center">Join the Boat &amp; Social Club</h2>
+      <p class="center muted" style="margin-bottom:18px">Three quick steps. Try it: the buttons work.</p>
+      <div class="wiz" id="wiz">
+        <div class="track" id="track"><div class="on"><i>1</i>Your Info</div><div><i>2</i>Membership</div><div><i>3</i>Payment</div></div>
+        <div class="wbody">
+          <div class="wmain">
+            <div class="wstep on" data-s="1">
+              <h3>Let’s Start With You</h3>
+              <p class="muted">We’ll use this to send your welcome info and member portal access.</p>
+              <div class="fgrid">
+                <label>First Name<input autocomplete="given-name"></label>
+                <label>Last Name<input autocomplete="family-name"></label>
+                <label>Mobile Phone<input type="tel" autocomplete="tel"></label>
+                <label>Email<input type="email" autocomplete="email"></label>
+                <label class="full">How Did You Hear About Us?<select><option>Choose one</option><option>Friend or Member</option><option>Instagram or Facebook</option><option>Google</option><option>At the marina</option><option>Other</option></select></label>
+              </div>
+            </div>
+            <div class="wstep" data-s="2">
+              <h3>Choose Your Membership</h3>
+              <p class="muted">Founders pricing is open for the first 250 Members.</p>
+              <div class="opts">
+                <label class="opt2"><input type="radio" name="lvl" value="single" checked><span><b>Founders Single</b><small>One Member, all club access</small></span><span class="pr2">$100/mo</span></label>
+                <label class="opt2"><input type="radio" name="lvl" value="couple"><span><b>Founders Couple</b><small>Two Members, all club access</small></span><span class="pr2">$150/mo</span></label>
+              </div>
+              <p class="marti" style="margin-top:10px">Confirm whether Silver shows here once Founders spots are gone.</p>
+            </div>
+            <div class="wstep" data-s="3">
+              <h3>How Would You Like to Pay?</h3>
+              <div class="opts">
+                <label class="opt2"><input type="radio" name="pay" value="card" checked><span><b>Monthly by Card</b><small>Charged on the same day each month</small></span><span class="pr2" data-pmo></span></label>
+                <label class="opt2"><input type="radio" name="pay" value="affirm"><span><b>Pay the Year With Affirm</b> <span class="tip"><button type="button" aria-label="What is Affirm?">?</button><span class="bub" role="tooltip">Affirm pays Funseekers for your membership year, and you pay Affirm back in 4 interest-free payments every two weeks or in monthly payments. Checking your options is a soft credit check that won’t affect your score. Monthly plans can carry interest of up to 36% APR depending on credit.</span></span><small>Split your year into payments</small></span><span class="pr2" data-pyr></span></label>
+                <label class="opt2"><input type="radio" name="pay" value="klarna"><span><b>Pay the Year With Klarna</b> <span class="tip"><button type="button" aria-label="What is Klarna?">?</button><span class="bub" role="tooltip">Klarna splits your membership year into 4 interest-free payments: one today and three more every two weeks, charged automatically. Longer monthly plans may be offered and can include interest. Klarna runs a soft credit check that won’t affect your score.</span></span><small>4 interest-free payments</small></span><span class="pr2" data-pyr></span></label>
+              </div>
+              <div class="howbn" id="howbn" hidden>
+                <b>How it works</b>
+                <ol><li>Tap Continue and you’ll go to a secure Affirm or Klarna window.</li><li>Enter a few details for an instant decision.</li><li>Pick how many payments you want and confirm.</li><li>You’re back here with your membership confirmed.</li></ol>
+              </div>
+              <div class="fgrid" id="cardf" style="margin-top:14px">
+                <label class="full">Card Number<input inputmode="numeric" placeholder="Payment field (Stripe or processor)" disabled></label>
+              </div>
+              <p class="marti" style="margin-top:10px">Confirm with Saini: Affirm and Klarna finance a one-time charge, so they apply to paying the full year, with monthly billing on card.</p>
+            </div>
+            <div class="wstep" data-s="4">
+              <div class="center" style="padding:10px 0">
+                <h3>Welcome Aboard!</h3>
+                <p>You’re officially a Funseekers Founders Member. Here’s what happens next:</p>
+                <ul class="tl">
+                  <li><b>Today</b><br><span class="muted">Welcome text and email with your member portal login</span></li>
+                  <li><b>This week</b><br><span class="muted">Pick your first lake sessions and cruises in the portal</span></li>
+                  <li><b>March 1</b><br><span class="muted">The club opens. See you at Sam’s Dock!</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="wnav" id="wnav"><button class="btn o" type="button" id="wback">Back</button><button class="btn" type="button" id="wnext">Continue</button></div>
+          </div>
+          <aside class="wsum">
+            <h4>Your Membership</h4>
+            <dl><dt>Level</dt><dd id="sl">Founders Single</dd><dt>Monthly</dt><dd id="sm">$100</dd><dt>Year</dt><dd id="sy">$1,200</dd><dt>Payment</dt><dd id="sp">Card, monthly</dd><dt>Starts</dt><dd>March 1</dd></dl>
+            <p class="muted" style="margin-top:14px">Membership runs March 1 to the end of February.</p>
+            <p class="muted">Questions? Text or call (888) 386-3759.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec" id="bc-faq" style="max-width:900px;margin:0 auto">
+      <span class="lbl">Club FAQs <span class="n">9</span></span>
+      <h2>Boat &amp; Social Club FAQs</h2>
+      <div data-faq="club"></div>
+    </div>
+
+    <div class="sec cbar" data-cbar></div>
+    <footer class="ft" data-ft="Boat &amp; Social Club"></footer>
+  </div>
+</section>
+
+<!-- =================== BOAT CHARTERS =================== -->
+<style>
+.hero3{position:relative;min-height:420px;display:grid;align-items:end;justify-items:center}
+.hero3 .img{position:absolute;inset:0;min-height:0;border:0}
+.hero3 .ov{position:relative;text-align:center;padding:24px;width:100%}
+.hero3 h1{font-size:clamp(30px,4.4vw,46px);background:rgba(255,255,255,.94);display:inline-block;padding:8px 16px}
+.book{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));background:#fff;border:2px solid var(--dk);max-width:820px;margin:12px auto 0;text-align:left}
+.book div{padding:10px 14px;border-right:1px solid var(--ln);font-size:12px;color:var(--mid)}
+.book div b{display:block;color:var(--ink);font-size:14px}
+.book .go{background:var(--dk);color:#fff;display:grid;place-items:center;font-weight:800;text-transform:uppercase;border:0}
+.boat{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,200px);gap:16px;border:1px solid var(--ln);padding:14px;background:#fafafa}
+@media(max-width:760px){.boat{grid-template-columns:minmax(0,1fr)}}
+.boat .img{min-height:130px}
+.rate{font-size:13px}.rate b{font-size:18px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filters span{border:1px solid var(--dk);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.filters span.on{background:var(--dk);color:#fff}
+.inc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.inc div{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--ln);padding:16px;background:#fff}
+.inc svg{width:34px;height:34px;flex:none}
+.inc b{display:block;margin-bottom:2px}
+.inc p{margin:0;font-size:13px;color:var(--mid)}
+</style>
+<section class="page" data-hash="charters">
+  <div class="url"><i></i><i></i><i></i> funseekersusa.com/boat-charters <small>(funseekersboatcharters.com forwards here)</small></div>
+  <div class="frame">
+    <header class="hd">
+      <a class="logo" href="#lander"><div class="mark">F</div><div class="wm"><b>FUNSEEKERS</b><span>Boat Charters</span></div></a>
+      <nav class="menu"><span>Our Boats</span><span>Types of Charters</span><span>Lake Lewisville</span><span>Gift Cards</span><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="btn o" href="#">Account</a><a class="btn" href="#">Book Your Boat</a></nav>
+    </header>
+
+    <div class="hero3">
+      <div class="img">AI image: our own party boat on Lake Lewisville</div>
+      <div class="ov">
+        <h1>Plan Your Day on Lake Lewisville</h1>
+        <div class="book"><div><b>Guests</b>2</div><div><b>Date</b>Pick a date</div><div><b>Leave the Dock</b>9:30 · 1:00 · 4:30 · 8:00</div><div class="go">Find My Boat</div></div>
+        <p style="background:#fff;display:inline-block;padding:4px 10px;margin-top:10px;font-size:13px">Party boats from about $34 per person on weekdays</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Packages <span class="n">1</span></span>
+      <h2>A Package for Every Party</h2>
+      <div class="grid g4">
+        <div class="card"><div class="img">AI image</div><h4>Bachelor &amp; Bachelorette Parties</h4><p class="muted">The pre-wedding party everyone will talk about.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Birthday Parties</h4><p class="muted">Make a splash on your big day.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Sunset Cruises</h4><p class="muted">Golden hour on the water, Texas style.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Party Cove Days</h4><p class="muted">Join the floating party in the lake’s famous cove.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Company Outings</h4><p class="muted">Team days and client events your people will remember.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Family Days</h4><p class="muted">Swimming, tubing and floating with the whole family.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Anniversaries &amp; Date Nights</h4><p class="muted">A private cruise for two, or a toast with your closest friends.</p></div>
+        <div class="card"><div class="img">AI image</div><h4>Holiday Weekends</h4><p class="muted">Memorial Day, Fourth of July and Labor Day on the water. Book early.</p></div>
+      </div>
+      <p class="muted" style="margin-top:12px">Planning something else? <a href="#contact">Contact us</a> and we’ll build a custom charter.</p>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">How booking works</span>
+      <h2>Book Your Charter in Minutes</h2>
+      <div class="steps">
+        <div class="card"><h4>Choose Your Boat and Date</h4><p class="muted">Live availability calendar</p></div>
+        <div class="card"><h4>Customize Your Trip</h4><p class="muted">Time slot, add-ons, occasion package</p></div>
+        <div class="card"><h4>Confirm and Pay Online</h4><p class="muted">Card, or pay later with Affirm or Klarna</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Fleet, sorted by group size</span>
+      <h2>Find the Right Boat for Your Group</h2>
+      <div class="filters"><span class="on">All</span><span>Up to 15</span><span>16 to 50</span><span>51 to 100</span><span>Party Boats</span><span>Cruisers &amp; Sail</span></div>
+      <div style="display:grid;gap:12px">
+        <div class="boat"><div class="img">Photo of this exact boat</div><div><h4>Party Boat With Slide · Up to 50</h4><p class="muted">Double deck, jump platform, slide, floating mat, grill, sound system. Operated by Sam’s Dock.</p></div><div class="rate">Mon to Fri <b>$1,675</b><br>Sat <b>$1,925</b> · Sun <b>$1,725</b><br><span class="muted">About $34 a person, weekday</span><br><span class="btn">Book Now</span></div></div>
+        <div class="boat"><div class="img">Photo of this exact boat</div><div><h4>Party Boat · Up to 40</h4><p class="muted">Spacious single deck, bench seating, bar. Operated by Sam’s Dock.</p></div><div class="rate">Mon to Fri <b>$1,175</b><br>Sat <b>$1,385</b> · Sun <b>$1,250</b><br><span class="btn">Book Now</span></div></div>
+        <div class="boat"><div class="img">Photo of this exact boat</div><div><h4>38’ Express Cruiser · Up to 12</h4><p class="muted">Big cockpit, wet bar, air-conditioned cabin.</p></div><div class="rate">Mon to Fri <b>$795</b><br>Sat <b>$995</b> · Sun <b>$845</b><br><span class="btn">Book Now</span></div></div>
+        <p class="muted">+ remaining boats in the same card format. Every card: Book Now · Pay later with Affirm or Klarna</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Included on every charter <span class="n">2</span></span>
+      <h2>Everything You Need, Already On Board</h2>
+      <p class="lead">Your charter price covers the boat, the captain and the gear. Show up with your people, your snacks and your playlist, and we’ll take care of everything else. Beer and wine on board are welcome; a cup charge applies.</p>
+      <div class="inc" style="margin-top:16px">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 13a7 7 0 0 0 14 0M8 10h8"/></svg><span><b>Licensed Captain</b><p>A licensed, insured captain who knows Lake Lewisville drives, anchors and gets you home.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><span><b>Fuel Included</b><p>No fuel stops and no surprise charges at the end of the day.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M3 12h18"/></svg><span><b>18’ Floating Mat</b><p>A giant lily pad mat for lounging, jumping and floating in the cove.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><rect x="4" y="8" width="16" height="11" rx="1.5"/><path d="M4 12h16M9 8V5h6v3"/></svg><span><b>Large Cooler</b><p>Room for your drinks and snacks, ready when you board.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span><b>Bluetooth Sound</b><p>Connect your phone and play your own music all day.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><path d="M8 3h8l2 4v13H6V7l2-4z"/><path d="M12 3v17M6 12h12"/></svg><span><b>Life Vests, All Sizes</b><p>Coast Guard approved vests for every guest, from kids to adults.</p></span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Lake Lewisville</span>
+      <div class="two" style="align-items:center">
+        <div><h2>The Biggest Lake in DFW, 30 Minutes From Dallas</h2><p>Open coves, sandbar parties and glassy sunset water. Our captains know every inch of it.</p></div>
+        <div class="img" style="min-height:220px">Map or live lake weather widget</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Club cross-sell</span>
+      <div class="card two" style="align-items:center;background:#fff;border:2px solid var(--dk)">
+        <div><h3>Out on the Lake Every Week?</h3><p>Join the Funseekers Boat &amp; Social Club for party boats, cruises and lake parties all season, plus special rates on private charters.</p></div>
+        <div><a class="btn" href="#boat-club">See the Club</a></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Gift cards</span>
+      <div class="two" style="align-items:center"><div><h3>Gift a Day on the Water</h3><p>Funseekers Boat Charters gift cards, now 15% off.</p></div><div><span class="btn o">Buy a Gift Card</span></div></div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Reviews <span class="n">3</span></span>
+      <h2>What Our Guests Say</h2>
+      <div class="grid g3">
+        <div class="quote"><p>“We booked the big party boat for my sister’s bachelorette and it was perfect. The captain found us a great spot in the cove and the slide was a hit.”</p><div class="who"><i></i>Ashley M. · Bachelorette Party</div></div>
+        <div class="quote"><p>“Took our sales team out for an afternoon instead of another dinner. Booking took five minutes and everyone’s still talking about it.”</p><div class="who"><i></i>Ryan P. · Company Outing</div></div>
+        <div class="quote"><p>“Sunset cruise for our tenth anniversary. Calm water, great music, and a captain who knew exactly where to go.”</p><div class="who"><i></i>Carla &amp; Jim S. · Anniversary Cruise</div></div>
+      </div>
+      <p class="sample" style="margin-top:10px">Sample quotes for layout only. Swap in real Google reviews before launch.</p>
+    </div>
+
+    <div class="sec" style="max-width:900px;margin:0 auto">
+      <span class="lbl">Charter FAQs <span class="n">4</span></span>
+      <h2>Boat Charter FAQs</h2>
+      <div data-faq="charters"></div>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Why choose us</span>
+      <h2>Why Choose Funseekers Boat Charters</h2>
+      <div class="grid g4">
+        <div class="card"><h4>Licensed &amp; Insured</h4><p class="muted">Licensed captains who know the lake</p></div>
+        <div class="card"><h4>Well-Kept Fleet</h4><p class="muted">Serviced and cleaned before every trip</p></div>
+        <div class="card"><h4>All-In Pricing</h4><p class="muted">Captain, fuel and amenities included</p></div>
+        <div class="card"><h4>Days You’ll Remember</h4><p class="muted">Local crew, personal service</p></div>
+      </div>
+    </div>
+
+    <div class="sec cbar" data-cbar></div>
+    <footer class="ft" data-ft="Boat Charters"></footer>
+  </div>
+</section>
+
+<!-- =================== SOCIAL CLUB =================== -->
+<section class="page" data-hash="social-club">
+  <div class="url"><i></i><i></i><i></i> funseekersusa.com/social-club <small>(joinfunseekers.com forwards here)</small></div>
+  <div class="frame">
+    <header class="hd">
+      <a class="logo" href="#lander"><div class="mark">F</div><div class="wm"><b>FUNSEEKERS</b><span>Social Club</span></div></a>
+      <nav class="menu"><a href="#lander">All Funseekers</a><a href="#contact">Contact</a><a class="btn" href="#sc-wait">Join the Waitlist</a></nav>
+    </header>
+
+    <div class="sec hero1">
+      <div>
+        <span class="lbl">Hero <span class="n">1</span></span>
+        <span class="tag">Waitlist Open</span>
+        <h1 style="margin-top:12px">Funseekers Social Club</h1>
+        <p class="lead">The easiest way to have a social life in Dallas. Singles mixers, couples nights, theme parties, dinners and game nights, planned for you nearly every night of the week. We’re lining up the next season now, and waitlist members get first access when memberships open.</p>
+        <a class="btn" href="#sc-wait">Join the Waitlist</a>
+      </div>
+      <div class="img" style="min-height:300px">AI image: members at a theme party on land</div>
+    </div>
+
+    <div class="sec who center">
+      <span class="lbl">The why <span class="n">2</span></span>
+      <h2>Because Grown-Ups Need Plans, Too</h2>
+      <p class="lead">Work, kids and busy schedules make it hard to meet people or even get your friends in one room. The Social Club fixes that. Our Event Coordinators host and co-sponsor parties around Dallas for singles, couples and anyone who just wants a fun night out, so there’s always somewhere to go and someone new to meet.</p>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">What the Social Club does <span class="n">3</span></span>
+      <h2>What You Get as a Member</h2>
+      <div class="grid g4">
+        <div class="card"><div class="img">AI image: crowded calendar of events</div><h4>A Full Monthly Calendar</h4><p class="muted">Up to 40 events a month: theme parties, movie nights, wine tastings, trivia, tournaments and dinners. Pick what you like and skip what you don’t.</p></div>
+        <div class="card"><div class="img">AI image: people meeting at a mixer</div><h4>Meet New People</h4><p class="muted">Every event is built for mingling, with icebreakers and hosts who make introductions. Come alone and leave with plans for next weekend.</p></div>
+        <div class="card"><div class="img">AI image: singles and couples at a dinner party</div><h4>Singles &amp; Couples Nights</h4><p class="muted">Singles-only mixers for meeting someone new, and couples nights for date night with other couples.</p></div>
+        <div class="card"><div class="img">AI image: event coordinator greeting guests</div><h4>We Plan It All</h4><p class="muted">Our Event Coordinators book the venues, negotiate the deals and run the night. You sign up, show up and have fun.</p></div>
+      </div>
+    </div>
+
+    <div class="sec" id="sc-wait" style="background:#f6f6f6">
+      <span class="lbl">Waitlist form <span class="n">4</span></span>
+      <form class="fcard" id="wform">
+        <h2 class="center">Get on the Waitlist</h2>
+        <p class="center muted" style="margin-bottom:18px">Be first to hear when memberships open. We’ll text or email you.</p>
+        <div class="fgrid">
+          <label>First Name<input required autocomplete="given-name"></label>
+          <label>Last Name<input required autocomplete="family-name"></label>
+          <label>Mobile Phone<input type="tel" autocomplete="tel"></label>
+          <label>Email<input type="email" required autocomplete="email"></label>
+          <label>I’d Join As<select><option>Single</option><option>Couple</option></select></label>
+          <label>Area of Dallas<select><option>Choose one</option><option>Uptown / Downtown</option><option>North Dallas / Plano</option><option>Frisco / The Colony</option><option>Lewisville / Flower Mound</option><option>Other</option></select></label>
+          <div class="full center"><button class="btn" type="submit">Add Me to the List</button></div>
+        </div>
+        <div class="done"><b>You’re on the List!</b><p>We’ll be in touch as soon as Social Club memberships open.</p></div>
+      </form>
+    </div>
+
+    <div class="sec">
+      <span class="lbl">Open now</span>
+      <h2 class="center">Want to Have Fun This Season?</h2>
+      <div class="two">
+        <div class="card"><h3>Boat &amp; Social Club</h3><p>Party boats, cruises and lake parties, with Founders memberships open now.</p><a class="btn" href="#boat-club">Join the Club</a></div>
+        <div class="card"><h3>Boat Charters</h3><p>Book a private boat for your birthday, bachelorette or team outing.</p><a class="btn o" href="#charters">Book a Boat</a></div>
+      </div>
+    </div>
+
+    <div class="sec cbar" data-cbar></div>
+    <footer class="ft" data-ft="Social Club"></footer>
+  </div>
+</section>
+
+</main>
+<aside class="notes" id="notes"></aside>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* shared header, contact bar, footer */
+const HD='<a class="logo" href="#lander"><div class="mark">F</div><div class="wm"><b>FUNSEEKERS</b><span>Lake Lewisville · Dallas</span></div></a><nav class="menu"><a href="#about">About</a><a href="#cause">Our Cause</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="btn o" href="#">Member Login</a></nav>';
+document.querySelectorAll('[data-hd]').forEach(h=>h.innerHTML=HD);
+const ic={
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4V5z"/></svg>',
+text:'<svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>',
+call:'<svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>',
+email:'<svg viewBox="0 0 24 24" fill="none" stroke="#3a3a3a" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3 7 9 6 9-6"/></svg>'};
+const CB='<span class="lbl">Contact bar (from Home)</span><h2>Pick How You Want to Reach Us</h2><p class="muted">Chat, text and email go to one inbox. Calls ring our team directly.</p><div class="opts">'+
+[['chat','Chat','Live on the site'],['text','Text','(888) 386-3759'],['call','Call','(888) 386-3759'],['email','Email','info@teamfunseekers.com']].map(o=>'<div class="opt">'+ic[o[0]]+o[1]+'<small>'+o[2]+'</small></div>').join('')+'</div>';
+document.querySelectorAll('[data-cbar]').forEach(c=>c.innerHTML=CB);
+document.querySelectorAll('[data-ft]').forEach(f=>{
+  f.innerHTML='<div><div class="logo"><div class="mark">F</div><div class="wm"><b style="color:#fff">FUNSEEKERS</b><span style="color:#aaa">'+f.dataset.ft+'</span></div></div><p style="margin-top:10px">Funseekers Boats LLC</p></div>'+
+  '<div><h4>Brands</h4><p><a href="#boat-club">Boat &amp; Social Club</a></p><p><a href="#charters">Boat Charters</a></p><p><a href="#social-club">Social Club</a></p></div>'+
+  '<div><h4>Company</h4><p><a href="#about">About</a></p><p><a href="#cause">Our Cause</a></p><p><a href="#faq">FAQ</a></p><p><a href="#contact">Contact</a></p></div>'+
+  '<div><h4>Legal</h4><p>Privacy</p><p>Terms</p><p>Waivers</p></div>';
+});
+
+/* FAQs */
+const M=t=>'<span class="marti">'+t+'</span>';
+const F={
+general:[
+["What is Funseekers?","Funseekers is a Lake Lewisville company built around boats. We run three brands: the Boat &amp; Social Club, Boat Charters, and the Funseekers Social Club in Dallas."],
+["Where are you located?","Our boats run on Lake Lewisville, about 30 minutes from Dallas. The club meets at Sam’s Dock inside Eagle Point Marina, 1 Eagle Point Road, Lewisville."],
+["How does Funseekers support kids’ charities?","Part of every membership and charter goes to our children’s charity partners, and we host charity days on the water with them. "+M("Confirm the amount.")],
+["How do I reach you?","Chat on the site, text, call or email. Chat, text and email all land in one inbox, and calls ring our team directly."]],
+club:[
+["What is the Boat &amp; Social Club?","A season-long membership that keeps you on the water. Members get the party boat at the dock, party boats out on the lake, cruises, theme parties and holiday events, all planned by our team."],
+["How is this different from a regular boat club?","Most boat clubs hand you the keys and you do the driving. Here, licensed captains run every boat and Event Coordinators plan the fun, and the people are part of the point."],
+["Do I need to be single to join?","Everyone’s welcome. Singles, couples and groups of friends all join, and we run events for each."],
+["When does the club open, and what are the hours?","The club opens March 1 and runs March through December. Tuesday to Thursday and Sunday, 12 PM to 9 PM; Friday and Saturday, 12 PM to midnight. Closed Mondays."],
+["Do I need to reserve anything?","The party boat at the dock is walk-on any time the club is open. Lake sessions, sunset cruises and brunch cruises need a quick sign-up in the member portal so we bring the right size boat."],
+["Where do I go when I arrive?","Head to Eagle Point Marina, park for free, and follow the Sam’s Dock signs. Check in at the Sam’s Dock desk and step aboard."],
+["How much does it cost?","Founders pricing for the first 250 Members is $100 a month for singles and $150 a month for couples. Memberships run March 1 to the end of February."],
+["Can I pay with Affirm or Klarna?","Yes. Pay monthly by card, or use Affirm or Klarna to split the cost of your membership year into smaller payments. Both use a soft credit check that won’t affect your score."],
+["Can I bring a guest?",M("Provide the guest policy (number of guests, any fee).")],
+["Can I bring drinks?","Beer and wine on board are welcome; a cup charge applies. "+M("Confirm for club events.")],
+["What happens if the weather is bad?","The party boat at the dock stays open as long as the club is open. Lake sessions may move or cancel for safety, and you’ll get a text if they do. "+M("Confirm weather policy.")],
+["Can I cancel my membership?",M("Provide the cancellation and refund policy.")]],
+charters:[
+["How much does it cost to rent a boat on Lake Lewisville?","Charters start at $450 for a 3-hour trip on our 15-guest deck boat on weekdays. Party boats for 40 to 50 guests run $1,175 to $1,925 depending on the boat and the day, which works out to about $34 a person on a weekday for a full 50-guest boat."],
+["What’s included in a charter?","Every charter includes a licensed captain, fuel, an 18-foot floating mat, a large cooler, a Bluetooth sound system and life vests in all sizes. There are no fuel surcharges at the end of the day."],
+["How many people can you take?","Our fleet runs from 6-guest speed boats to party boats for 100. Pick your group size in the booking tool and you’ll see only the boats that fit."],
+["How long is a charter, and what times are available?","Charters run 3 hours in four daily slots: 9:30 AM to 12:30 PM, 1 PM to 4 PM, 4:30 PM to 7:30 PM, and 8 PM to 11 PM. "+M("Confirm longer or full-day options.")],
+["Do I need to drive the boat?","Every charter comes with a licensed captain who drives, anchors and gets you home, so your whole group can relax."],
+["Can we bring drinks and food?","Beer and wine on board are welcome; a cup charge applies. Bring your own snacks and food, and use the cooler on board."],
+["Can we swim during the charter?","Yes. Your captain will anchor in a calm cove, like Party Cove, so you can swim and float on the floating mat."],
+["Are kids allowed?","Kids are welcome, and we have life vests in every size. "+M("Confirm any age rules for night slots.")],
+["How far ahead should I book?","Holiday weekends and summer Saturdays go first, so book as early as you can. Weekdays often have openings on short notice."],
+["Can I pay later?","Yes. Choose Affirm or Klarna at checkout to split your charter into smaller payments."],
+["What happens if the weather is bad?",M("Provide the weather and rescheduling policy.")],
+["What is your cancellation policy?",M("Provide the deposit and cancellation policy.")],
+["Where do charters leave from?",M("Confirm departure point for each boat (Sam’s Dock or Arrowhead Park Ramp).")],
+["Can I give a charter as a gift?","Yes. Funseekers Boat Charters gift cards are available online, currently 15% off."]],
+social:[
+["What is the Funseekers Social Club?","Our Dallas social club for singles, couples and friends, with theme parties, dinners, tastings and game nights on land, planned for you."],
+["How does the waitlist work?","Add your name and we’ll text or email you first when memberships open."]]};
+const cat=[["all","All"],["general","About Funseekers"],["club","Boat & Social Club"],["charters","Boat Charters"],["social","Social Club"]];
+const qhtml=list=>list.map(q=>'<details class="q"><summary>'+q[0]+'</summary><div>'+q[1]+'</div></details>').join('');
+document.querySelectorAll('[data-faq]').forEach(d=>d.innerHTML=qhtml(F[d.dataset.faq]));
+const ft=document.getElementById('ftabs'),fl=document.getElementById('fqlist');
+ft.innerHTML=cat.map((c,i)=>'<button type="button" data-c="'+c[0]+'"'+(i?'':' class="on"')+'>'+esc(c[1])+'</button>').join('');
+function fq(c){fl.innerHTML=(c==='all'?cat.slice(1):cat.filter(x=>x[0]===c)).map(x=>'<h3 style="margin:18px 0 10px">'+esc(x[1])+'</h3>'+qhtml(F[x[0]])).join('')}
+fq('all');
+ft.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ft.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));fq(b.dataset.c)});
+
+/* events preview */
+const EV=[
+["Tue",2,"Afternoon Lake Session","1 PM to 5 PM · Party boat on the lake",62],
+["Wed",3,"Singles Day Out","4 PM to 8 PM · Party boat at the dock",0],
+["Thu",4,"Sunset Cruise","6 PM to 8 PM · Leaves from Sam’s Dock",80],
+["Fri",5,"Night Session + DJ","8 PM to 12 AM · Party boat on the lake",45],
+["Sat",6,"Opening Weekend Theme Party","2 PM to 10 PM · Party boat on the lake",70],
+["Sun",7,"Sunday Brunch Cruise","11 AM to 1 PM · Leaves from Sam’s Dock",90]];
+document.getElementById('evlist').innerHTML=EV.map(e=>'<div class="ev"><div class="d"><small>'+e[0]+'</small><b>'+e[1]+'</b></div><div><h5>'+e[2]+'</h5><div class="m">'+e[3]+'</div>'+(e[4]?'<div class="sp"><i style="--f:'+e[4]+'%"></i>'+(100-e[4])+'% of spots left</div>':'<div class="sp">Walk on, no sign-up needed</div>')+'</div>'+(e[4]?'<a class="btn" href="#bc-join">Sign Up</a>':'<span class="walk">Walk On</span>')+'</div>').join('');
+
+/* simple forms */
+['cform','wform'].forEach(id=>{const f=document.getElementById(id);f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.fgrid').style.display='none';f.querySelectorAll('h2,p.center').forEach(x=>x.style.display='none');f.querySelector('.done').style.display='block'})});
+
+/* join wizard */
+let step=1;
+const W=document.getElementById('wiz'),tr=[...document.querySelectorAll('#track div')],back=document.getElementById('wback'),next=document.getElementById('wnext');
+const money=n=>'$'+n.toLocaleString('en-US');
+function sum(){
+  const lvl=W.querySelector('input[name=lvl]:checked').value,pay=W.querySelector('input[name=pay]:checked').value;
+  const mo=lvl==='couple'?150:100;
+  document.getElementById('sl').textContent=lvl==='couple'?'Founders Couple':'Founders Single';
+  document.getElementById('sm').textContent=money(mo);
+  document.getElementById('sy').textContent=money(mo*12);
+  document.getElementById('sp').textContent=pay==='card'?'Card, monthly':pay==='affirm'?'Affirm':'Klarna';
+  W.querySelectorAll('[data-pmo]').forEach(x=>x.textContent=money(mo)+'/mo');
+  W.querySelectorAll('[data-pyr]').forEach(x=>x.textContent=money(mo*12)+'/yr');
+  document.getElementById('howbn').hidden=pay==='card';
+  document.getElementById('cardf').style.display=pay==='card'?'':'none';
+}
+function go(){
+  W.querySelectorAll('.wstep').forEach(s=>s.classList.toggle('on',+s.dataset.s===step));
+  tr.forEach((t,i)=>{t.classList.toggle('on',i+1===step);t.classList.toggle('ok',i+1<step||step===4)});
+  back.style.visibility=step>1&&step<4?'visible':'hidden';
+  next.style.display=step===4?'none':'';
+  next.textContent=step===3?'Complete Membership':'Continue';
+  sum();
+}
+W.addEventListener('change',sum);
+next.addEventListener('click',()=>{if(step<4){step++;go()}});
+back.addEventListener('click',()=>{if(step>1){step--;go()}});
+go();
+
+/* notes + routing */
+const N={
+lander:{t:"Home · funseekersusa.com",i:[
+"Hero headline and subhead. Headline options are in the chat for Raul to pick; the subhead now explains we handle captains, fuel, music and planning.",
+"Who We Are headline and copy updated. Social Club marked “(coming soon).”",
+"Box copy trimmed: the Boat & Social Club box is down one line, and “book online, pay later” is cut from Charters.",
+"Charity logos trimmed to two rows of three."],
+q:["Master logo files"]},
+about:{t:"About · /about",i:["New page. Opens with the mission: make lake life easy for people who don’t own a boat.","Three brands in one row, each linking to its page.","Team section: Marti’s details shown; other names and photos needed."],q:["Team list, titles, bios and headshots"]},
+cause:{t:"Our Cause · /our-cause",i:["New page. Ties the cause to what people already spend: every membership and charter gives back.","Three-step “How Your Fun Gives Back” explainer.","Partner logos in two rows of three, using the partners listed on the live site."],q:["Portion of each membership and charter that goes to charity","Confirm each partnership is official before showing logos","Impact numbers, or hide that section for now"]},
+faq:{t:"FAQ · /faq",i:["New page. Filter by topic; answers are draft copy for review. Red answers need Marti’s policy."],q:["Guest policy","Weather policy","Cancellation and refund policy","Charter departure points"]},
+contact:{t:"Contact · /contact",i:["New page. Two-column layout with the form beside the contact details, so there’s no empty space next to the form. Asks how people want to be reached (text, call or email)."],q:["One main number or one per brand"]},
+"boat-club":{t:"Boat & Social Club · /boat-and-social-club",i:[
+"Hero now says plainly what the club is: a monthly membership with one flat fee, and what it includes. Image label removed.",
+"“Meet new people, bring your best friends…” moved here. Every card has an image above it, the holiday list is written out in full instead of tags, and “Celebrations” is shortened.",
+"“Two Ways to Enjoy the Club” subline centered and widened. Events preview redesigned as a week-ahead list with sign-up buttons; nine tags in a 3×3 grid.",
+"How to Find Us: intro runs the full width, each step title is two lines and each description is four lines.",
+"Founders explained in plain words with a live spots counter. Prices sit side by side. The “?” explains Affirm and Klarna on hover.",
+"Cause rewritten at a high level: Members become part of something special, and every dollar does good for kids. Event details live on the Our Cause page.",
+"Sample member quotes, labeled as samples. Avatar circles removed.",
+"Interactive three-step join form with a progress bar, live summary panel and a “what happens next” timeline at the end. Try it.",
+"Club FAQs added. The floating “Chat · Text · Call” button is removed; the page ends with the contact bar from Home."],
+q:["Founders benefit list","What Silver is and costs","How referrals work","How Event Savings Club works","Charity portion of each membership","Guest, weather and cancellation policies","Affirm and Klarna for the full year only (confirm with Saini)"]},
+charters:{t:"Boat Charters · /boat-charters",i:[
+"Title case headers. Eight packages now: added Anniversaries & Date Nights and Holiday Weekends. Bachelor & Bachelorette Parties made plural.",
+"“Included on Every Charter” now has an intro plus an icon and short description for each item.",
+"Sample guest quotes added, labeled as samples. The “Who We Are” section is removed. The page ends with the contact bar.",
+"Charter FAQs added for AEO, written the way people search (“How much does it cost to rent a boat on Lake Lewisville?”). Answers use current rates from the live site."],
+q:["Departure point for each boat","Which boats stay listed","Weather and cancellation policies","Longer or full-day charter options"]},
+"social-club":{t:"Social Club · /social-club",i:[
+"Removed “membership is full.” It now says the waitlist is open and the next season is being lined up.",
+"New “why” section: singles, couples and anyone who wants a fun night out.",
+"Each benefit has a photo placeholder above it and a fuller description.",
+"Waitlist form redone as one centered card with two-column fields, so there’s no empty space beside the form."],
+q:["Relaunch timing for the Social Club"]}};
+const pages=[...document.querySelectorAll('.page')],tabs=[...document.querySelectorAll('#tabs a')],box=document.getElementById('notes');
+function show(){
+  let h=location.hash.slice(1),el=null;
+  if(!N[h]){el=h&&document.getElementById(h);const pg=el&&el.closest('.page');h=pg?pg.dataset.hash:'lander'}
+  pages.forEach(p=>p.classList.toggle('on',p.dataset.hash===h));
+  tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  if(el)el.scrollIntoView();else window.scrollTo(0,0);
+  const d=N[h];
+  box.innerHTML='<h3>'+esc(d.t)+'</h3><ol>'+d.i.map((x,k)=>'<li><span class="n">'+(k+1)+'</span><span>'+esc(x)+'</span></li>').join('')+'</ol><div class="q2"><h4>Marti to provide</h4><ul>'+d.q.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+}
+window.addEventListener('hashchange',show);show();
+const cb=document.getElementById('shown');
+try{if(localStorage.getItem('fsNotes')==='0'){cb.checked=false;document.body.classList.add('nonotes')}}catch(e){}
+cb.addEventListener('change',()=>{document.body.classList.toggle('nonotes',!cb.checked);try{localStorage.setItem('fsNotes',cb.checked?'1':'0')}catch(e){}});
+}
+</script>
+</body>
+</html>
